@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python para Biocientistas - Análise de Dados e Bioinformática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f0c29 0%, #1a1a4e 40%, #243b55 100%);
+      color: #fff;
+      padding: 60px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,200,150,.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,200,150,.2);
+      border: 1px solid rgba(0,200,150,.4);
+      color: #4ade80;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: #4ade80; }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.75);
+    }
+    .hero-meta-item svg { width: 20px; height: 20px; fill: #4ade80; flex-shrink: 0; }
+    .hero-price {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-price .current { font-size: 2.5rem; font-weight: 900; color: #4ade80; }
+    .hero-price .installments { font-size: 1rem; color: rgba(255,255,255,.7); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+      color: #0f0c29;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 18px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 24px rgba(34,197,94,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(34,197,94,.45); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 2px solid rgba(74,222,128,.4);
+      transition: all .2s;
+    }
+    .btn-secondary:hover { border-color: #4ade80; background: rgba(74,222,128,.1); }
+    .hero-image {
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* SECTIONS */
+    section { padding: 80px 0; }
+    .section-tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    /* DORES */
+    .dores { background: #f8fafc; }
+    .dores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 16px;
+    }
+    .dor-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      border-left: 4px solid #ef4444;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      font-size: 1rem;
+      color: #444;
+    }
+    .dor-card strong { color: #1a1a2e; display: block; margin-bottom: 4px; }
+
+    /* TRANSFORMAÇÃO */
+    .transformacao-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .transformacao-col {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .transformacao-col.antes { border-top: 4px solid #ef4444; }
+    .transformacao-col.depois { border-top: 4px solid #22c55e; }
+    .transformacao-col h3 { font-size: 1.3rem; margin-bottom: 20px; }
+    .transformacao-col ul { list-style: none; }
+    .transformacao-col li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .95rem;
+    }
+    .transformacao-col .icon { font-size: 1.2rem; }
+
+    /* MÓDULOS */
+    .modulos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 16px;
+    }
+    .modulo-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .modulo-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .modulo-num {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #1a1a4e, #243b55);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .modulo-card h4 { font-size: 1rem; font-weight: 700; }
+    .modulo-card p { font-size: .85rem; color: #666; margin-top: 2px; }
+
+    /* BENEFÍCIOS */
+    .beneficios { background: #f8fafc; }
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 12px;
+    }
+    .beneficio-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .95rem;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+    }
+    .beneficio-item .check {
+      width: 24px; height: 24px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a34a;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: .8rem;
+    }
+
+    /* AUTOR */
+    .autor-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .autor-grid img {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    }
+    .autor-grid h3 { font-size: 1.4rem; font-weight: 800; }
+    .autor-grid .bio { color: #555; margin-top: 12px; font-size: 1rem; }
+
+    /* GARANTIA */
+    .garantia {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      text-align: center;
+    }
+    .garantia-box {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .garantia-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .garantia h3 { font-size: 1.6rem; font-weight: 800; }
+    .garantia p { color: #555; margin: 16px 0 24px; font-size: 1rem; }
+
+    /* CTA FINAL */
+    .cta-final {
+      background: linear-gradient(135deg, #0f0c29 0%, #1a1a4e 40%, #243b55 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 0;
+    }
+    .cta-final h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 16px; }
+    .cta-final p { color: rgba(255,255,255,.75); max-width: 560px; margin: 0 auto 32px; font-size: 1.05rem; }
+    .cta-final .price-big { font-size: 2.2rem; font-weight: 900; color: #4ade80; margin-bottom: 4px; }
+    .cta-final .price-sub { color: rgba(255,255,255,.6); margin-bottom: 28px; font-size: .95rem; }
+    .cta-final .btn-primary { font-size: 1.2rem; padding: 20px 48px; }
+
+    /* FOOTER */
+    footer {
+      background: #0f0c29;
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 32px 0;
+      font-size: .85rem;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 2rem; }
+      .hero-image { order: -1; }
+      .hero-image img { max-width: 70%; }
+      .section-title { font-size: 1.7rem; }
+      .transformacao-grid { grid-template-columns: 1fr; }
+      .autor-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-price .current { font-size: 2rem; }
+    }
+
+    /* UTILITIES */
+    .text-center { text-align: center; }
+    .mt-16 { margin-top: 16px; }
+    .mb-8 { margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 20px 0;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: #999;
+      transition: transform .2s;
+    }
+    .faq-item.open .faq-question::after { content: '−'; }
+    .faq-answer {
+      color: #555;
+      margin-top: 12px;
+      display: none;
+      font-size: .95rem;
+    }
+    .faq-item.open .faq-answer { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">📘 E-book mais vendido</div>
+      <h1>Aprenda <span>Python do Zero</span> e Transforme Seus Dados Biológicos em Resultados Científicos Reais</h1>
+      <p>Domine análise de dados, estatística, visualização científica e Bioinformática utilizando as mesmas ferramentas adotadas por pesquisadores do mundo todo — sem instalar nada no seu computador.</p>
+      <div class="hero-meta">
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Acesso imediato
+        </span>
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Suporte online
+        </span>
+        <span class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          7 dias de garantia
+        </span>
+      </div>
+      <div class="hero-price">
+        <span class="current">R$ 47</span>
+        <span class="installments">ou 11x de R$ 5,22</span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://pay.kiwify.com.br/ujgm8Mh" class="btn-primary" target="_blank" rel="noopener">
+          🚀 Quero começar agora
+        </a>
+        <a href="#modulos" class="btn-secondary">Ver conteúdo</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/capa.png" alt="Python para Biocientistas - Capa do E-book">
+    </div>
+  </div>
+</header>
+
+<!-- DORES -->
+<section class="dores" id="dores">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Você se identifica?</span>
+      <h2 class="section-title">Pesquisador, isso soa familiar?</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">Se você respondeu "sim" a qualquer uma dessas frases, este eBook foi feito para você.</p>
+    </div>
+    <div class="dores-grid">
+      <div class="dor-card"><strong>"Preciso analisar dados, mas não sei programar."</strong> Você não precisa mais depender de terceiros.</div>
+      <div class="dor-card"><strong>"Perco horas organizando planilhas manualmente."</strong> Automatize tudo com Python.</div>
+      <div class="dor-card"><strong>"Vejo outros pesquisadores usando Python e me sinto atrasado."</strong> A hora de começar é agora.</div>
+      <div class="dor-card"><strong>"Tenho medo de programação porque parece muito difícil."</strong> O método é para iniciantes absolutos.</div>
+      <div class="dor-card"><strong>"Não encontro materiais focados em Biologia."</strong> Todo o conteúdo é voltado para Ciências Biológicas.</div>
+      <div class="dor-card"><strong>"Meu TCC/pesquisa gera muitos dados e não sei analisá-los."</strong> Aprenda análise de dados científicos do zero.</div>
+      <div class="dor-card"><strong>"Não sei criar gráficos científicos profissionais."</strong> Domine Matplotlib e Seaborn.</div>
+      <div class="dor-card"><strong>"Quero aprender Bioinformática, mas os cursos parecem avançados demais."</strong> Introdução prática e acessível.</div>
+      <div class="dor-card"><strong>"Preciso me destacar academicamente."</strong> Python é a habilidade mais valorizada da pesquisa moderna.</div>
+      <div class="dor-card"><strong>"Quero uma habilidade valorizada sem gastar milhares."</strong> Invista apenas R$ 47 no seu futuro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMAÇÃO -->
+<section id="transformacao">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">A transformação</span>
+      <h2 class="section-title">Antes & Depois</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">Veja como sua vida acadêmica e profissional pode mudar.</p>
+    </div>
+    <div class="transformacao-grid">
+      <div class="transformacao-col antes">
+        <h3>❌ Antes do eBook</h3>
+        <ul>
+          <li><span class="icon">❌</span> Dependência de planilhas manuais</li>
+          <li><span class="icon">❌</span> Processos manuais e repetitivos</li>
+          <li><span class="icon">❌</span> Dificuldade com análise de dados</li>
+          <li><span class="icon">❌</span> Medo de programação</li>
+          <li><span class="icon">❌</span> Baixa produtividade na pesquisa</li>
+        </ul>
+      </div>
+      <div class="transformacao-col depois">
+        <h3>✅ Depois do eBook</h3>
+        <ul>
+          <li><span class="icon">✅</span> Capacidade de programar em Python</li>
+          <li><span class="icon">✅</span> Análise de dados científicos automatizada</li>
+          <li><span class="icon">✅</span> Gráficos profissionais com Matplotlib e Seaborn</li>
+          <li><span class="icon">✅</span> Conhecimentos práticos de Bioinformática</li>
+          <li><span class="icon">✅</span> Mais produtividade e valorização profissional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section id="modulos" style="background:#f8fafc;">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Conteúdo programático</span>
+      <h2 class="section-title">O Que Você Vai Aprender</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">9 módulos completos do zero à Bioinformática aplicada.</p>
+    </div>
+    <div class="modulos-grid">
+      <div class="modulo-card"><div class="modulo-num">1</div><div><h4>Fundamentos do Python</h4><p>Variáveis, tipos, loops, condicionais e funções</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">2</div><div><h4>Google Colab</h4><p>Programação na nuvem sem instalar nada</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">3</div><div><h4>NumPy</h4><p>Computação científica com arrays e matrizes</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">4</div><div><h4>Pandas</h4><p>Análise e manipulação de dados biológicos</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">5</div><div><h4>Matplotlib</h4><p>Visualização científica poderosa</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">6</div><div><h4>Seaborn</h4><p>Visualizações profissionais e estatísticas</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">7</div><div><h4>SciPy</h4><p>Estatística científica aplicada à pesquisa</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">8</div><div><h4>Biopython</h4><p>Introdução prática à Bioinformática</p></div></div>
+      <div class="modulo-card"><div class="modulo-num">9</div><div><h4>Projeto Científico Completo</h4><p>Do dado ao resultado: um projeto real do início ao fim</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="beneficios" id="beneficios">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-tag">Por que escolher este eBook</span>
+      <h2 class="section-title">Benefícios Exclusivos</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">Tudo que você ganha ao adquirir o Python para Biocientistas.</p>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-item"><span class="check">✓</span> Aprenda Python do zero — sem experiência</div>
+      <div class="beneficio-item"><span class="check">✓</span> Sem instalar programas complexos</div>
+      <div class="beneficio-item"><span class="check">✓</span> Apenas o navegador com Google Colab</div>
+      <div class="beneficio-item"><span class="check">✓</span> Crie gráficos científicos profissionais</div>
+      <div class="beneficio-item"><span class="check">✓</span> Analise dados experimentais reais</div>
+      <div class="beneficio-item"><span class="check">✓</span> Estatística aplicada à pesquisa</div>
+      <div class="beneficio-item"><span class="check">✓</span> Introdução prática à Bioinformática</div>
+      <div class="beneficio-item"><span class="check">✓</span> Automatize tarefas repetitivas</div>
+      <div class="beneficio-item"><span class="check">✓</span> Habilidade altamente valorizada no mercado</div>
+      <div class="beneficio-item"><span class="check">✓</span> Material acessível para iniciantes</div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section id="autor">
+  <div class="container autor-grid">
+    <img src="images/autor.png" alt="Autor do eBook Python para Biocientistas">
+    <div>
+      <span class="section-tag">Quem criou</span>
+      <h3>Sobre o Autor</h3>
+      <p class="bio">Este material foi desenvolvido especialmente para estudantes, professores e pesquisadores das Ciências Biológicas que desejam utilizar ferramentas modernas de programação e análise de dados sem precisar cursar Ciência da Computação. Todo o conteúdo foi organizado de forma prática e aplicada à realidade científica para que você possa aprender no seu ritmo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="container garantia-box">
+    <div class="garantia-icon">🛡️</div>
+    <h3>Garantia de 7 Dias</h3>
+    <p>Você pode testar o material e avaliar se ele atende às suas expectativas. Caso não fique satisfeito, poderá solicitar o reembolso dentro do prazo estabelecido pela plataforma — sem burocracia.</p>
+    <a href="https://pay.kiwify.com.br/ujgm8Mh" class="btn-primary" target="_blank" rel="noopener">🚀 Quero começar agora</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center">
+      <span class="section-tag">Dúvidas</span>
+      <h2 class="section-title">Perguntas Frequentes</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Nunca programei. Consigo acompanhar?</div>
+      <div class="faq-answer">Sim! O eBook começa do absoluto zero e não exige experiência prévia com programação. Você será guiado passo a passo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Não sou da área de computação. Isso é para mim?</div>
+      <div class="faq-answer">Com certeza. O conteúdo foi criado especificamente para profissionais e estudantes das Ciências Biológicas.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Meu computador é fraco. Consigo usar?</div>
+      <div class="faq-answer">Sim! Todo o curso utiliza Google Colab, uma plataforma gratuita que roda no navegador. Seu computador só precisa de internet.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Não tenho muito tempo. Vale a pena?</div>
+      <div class="faq-answer">As aulas foram organizadas em etapas simples para que você avance no seu ritmo. Mesmo 20 minutos por dia já fazem diferença.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Será que vou conseguir aplicar na prática?</div>
+      <div class="faq-answer">Todos os exemplos são voltados para situações reais da pesquisa científica. Você aprende fazendo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Qual a forma de pagamento?</div>
+      <div class="faq-answer">O pagamento é processado pela Kiwify, com suporte a cartão de crédito (em até 11x), PIX e boleto. Totalmente seguro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Comece Hoje Sua Jornada na Programação Científica</h2>
+    <p>Adquira agora o eBook Python para Biocientistas e descubra como pesquisadores modernos utilizam programação para acelerar análises, produzir resultados mais robustos e ampliar suas oportunidades acadêmicas e profissionais.</p>
+    <div class="price-big">R$ 47</div>
+    <div class="price-sub">ou 11x de R$ 5,22</div>
+    <a href="https://pay.kiwify.com.br/ujgm8Mh" class="btn-primary" target="_blank" rel="noopener">🚀 Quero meu acesso imediato</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Python para Biocientistas. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

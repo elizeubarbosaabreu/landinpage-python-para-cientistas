@@ -1,0 +1,218 @@
+Avatar do Cliente Ideal
+
+Nome: Carlos (persona fictícia)
+
+Idade: 18 a 45 anos
+
+Profissão:
+
+    Estudante de Biologia
+
+    Biólogo
+
+    Biomédico
+
+    Professor
+
+    Pesquisador
+
+    Pós-graduando
+
+    Profissional da área ambiental
+
+Objetivos:
+
+    Aprender programação sem complicação
+
+    Automatizar análises científicas
+
+    Melhorar currículo acadêmico
+
+    Trabalhar com Bioinformática
+
+    Produzir pesquisas mais rapidamente
+
+    Entrar em áreas mais valorizadas do mercado
+
+Principais Dores
+Dor 1
+
+"Preciso analisar dados, mas não sei programar."
+Dor 2
+
+"Perco horas fazendo cálculos e organizando planilhas manualmente."
+Dor 3
+
+"Vejo outros pesquisadores usando Python e me sinto atrasado."
+Dor 4
+
+"Tenho medo de programação porque parece muito difícil."
+Dor 5
+
+"Não encontro materiais de Python focados em Biologia."
+Dor 6
+
+"Meu TCC, mestrado ou pesquisa gera muitos dados e não sei como analisá-los."
+Dor 7
+
+"Não sei criar gráficos científicos profissionais."
+Dor 8
+
+"Quero aprender Bioinformática, mas os cursos parecem avançados demais."
+Dor 9
+
+"Preciso me destacar academicamente."
+Dor 10
+
+"Quero desenvolver uma habilidade valorizada sem gastar milhares de reais."
+Desejos Ocultos
+
+    Ser reconhecido como profissional atualizado.
+
+    Produzir pesquisas com mais qualidade.
+
+    Publicar artigos com mais facilidade.
+
+    Economizar tempo.
+
+    Conseguir bolsas, estágios e oportunidades.
+
+    Trabalhar com Bioinformática.
+
+    Ter independência para analisar seus próprios dados.
+
+    Sentir-se confiante usando tecnologia.
+
+Medos
+
+    Não conseguir aprender programação.
+
+    Comprar um material difícil demais.
+
+    Perder dinheiro.
+
+    Não conseguir aplicar o conteúdo na prática.
+
+    Ficar para trás no mercado.
+
+Objeções
+"Nunca programei."
+
+Resposta:
+O eBook começa do absoluto zero e não exige experiência prévia.
+"Não sou da área de computação."
+
+Resposta:
+O conteúdo foi criado especificamente para profissionais das Ciências Biológicas.
+"Meu computador é fraco."
+
+Resposta:
+Todo o curso utiliza Google Colab, uma plataforma gratuita que roda no navegador.
+"Não tenho muito tempo."
+
+Resposta:
+As aulas foram organizadas em etapas simples para que você avance no seu ritmo.
+"Será que vou conseguir aplicar?"
+
+Resposta:
+Todos os exemplos são voltados para situações reais da pesquisa científica.
+Benefícios do Produto
+
+✅ Aprenda Python do zero
+
+✅ Sem instalar programas complexos
+
+✅ Utilize apenas o navegador com Google Colab
+
+✅ Crie gráficos científicos profissionais
+
+✅ Analise dados experimentais
+
+✅ Aprenda estatística aplicada à pesquisa
+
+✅ Introdução prática à Bioinformática
+
+✅ Automatize tarefas repetitivas
+
+✅ Desenvolva uma habilidade altamente valorizada
+
+✅ Material acessível para iniciantes
+Transformação Prometida
+Antes
+
+❌ Dependência de planilhas
+
+❌ Processos manuais
+
+❌ Dificuldade com dados
+
+❌ Medo de programação
+
+❌ Pouca produtividade
+Depois
+
+✅ Capacidade de programar em Python
+
+✅ Análise de dados científicos
+
+✅ Gráficos profissionais
+
+✅ Conhecimentos de Bioinformática
+
+✅ Mais produtividade
+
+✅ Maior valorização profissional
+Headline Principal
+Aprenda Python do Zero e Transforme Seus Dados Biológicos em Resultados Científicos Reais
+Subheadline
+
+Domine análise de dados, estatística, visualização científica e Bioinformática utilizando as mesmas ferramentas adotadas por pesquisadores do mundo todo.
+Chamada Emocional
+
+Você não precisa ser programador para utilizar Python na Biologia.
+
+Com o método apresentado neste eBook, você aprenderá passo a passo como utilizar a programação para analisar dados, automatizar tarefas e ampliar suas possibilidades acadêmicas e profissionais.
+O Que Você Vai Aprender
+Módulo 1
+
+Fundamentos do Python
+Módulo 2
+
+Google Colab
+Módulo 3
+
+NumPy para Computação Científica
+Módulo 4
+
+Pandas para Análise de Dados
+Módulo 5
+
+Visualização Científica com Matplotlib
+Módulo 6
+
+Visualizações Profissionais com Seaborn
+Módulo 7
+
+Estatística Científica com SciPy
+Módulo 8
+
+Bioinformática com Biopython
+Módulo 9
+
+Projeto Científico Completo
+Bloco de Autoridade
+
+Este material foi desenvolvido especialmente para estudantes, professores e pesquisadores das Ciências Biológicas que desejam utilizar ferramentas modernas de programação e análise de dados sem precisar cursar Ciência da Computação.
+
+Todo o conteúdo foi organizado de forma prática e aplicada à realidade científica.
+Garantia
+Garantia de 7 Dias
+
+Você pode testar o material e avaliar se ele atende às suas expectativas. Caso não fique satisfeito, poderá solicitar o reembolso dentro do prazo estabelecido pela plataforma.
+Call To Action
+Comece Hoje Sua Jornada na Programação Científica
+
+Adquira agora o eBook Python para Biocientistas e descubra como pesquisadores modernos utilizam programação para acelerar análises, produzir resultados mais robustos e ampliar suas oportunidades acadêmicas e profissionais.
+Clique no botão abaixo e tenha acesso imediato ao conteúdo.
+
+🚀 Acesso instantâneo após a compra.
